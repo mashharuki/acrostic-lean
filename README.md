@@ -31,13 +31,30 @@ make clean   # ビルド成果物を削除
 curl -X POST localhost:3000/verify \
   -H 'Content-Type: application/json' \
   -d '{"keyword":"あいうえお","poem":["あしたから本気出す","いつもそう言っている","うっかり昼まで寝て","えらい人に怒られて","おなじことを繰り返す"]}' | jq
-# {"reason":null,"valid":true}
+```
+
+合格のときのレスポンス
+
+```json
+{
+  "reason":null,
+  "valid":true
+}
 ```
 
 不合格のときは `reason` に最初に見つかった理由が入る（`line` は 1 始まり）。
 
 ```json
-{"valid":false,"reason":{"code":"line_initial_mismatch","line":5,"expected":"お","actual":"も","message":"5行目の先頭文字が「も」です（「お」であるべきです）"}}
+{
+  "reason": {
+    "actual": "た",
+    "code": "line_initial_mismatch",
+    "expected": "お",
+    "line": 5,
+    "message": "5行目の先頭文字が「た」です（「お」であるべきです）"
+  },
+  "valid": false
+}
 ```
 
 | code | 意味 | 追加フィールド |
