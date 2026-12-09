@@ -1,0 +1,23 @@
+name = "acrostic"
+version = "0.1.0"
+defaultTargets = ["acrostic-api", "AcrosticTest"]
+
+[[require]]
+name = "leanapi"
+git = "https://github.com/theoriclabs/leanapi"
+rev = "v0.8.2"
+
+[[lean_lib]]
+name = "Acrostic"
+srcDir = "src"
+roots = ["Acrostic"]
+
+[[lean_lib]]
+name = "AcrosticTest"
+srcDir = "test"
+roots = ["AcrosticTest"]
+
+[[lean_exe]]
+name = "acrostic-api"
+srcDir = "src"
+root = "Main"
