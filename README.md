@@ -9,10 +9,13 @@
 - Lean `v4.36.0`（`lean-toolchain` で固定）
 - OpenSSL 3（`brew install openssl@3`）
 
-### 起動
+### コマンド
 ```sh
-lake build
-lake exe acrostic-api   # http://127.0.0.1:3000
+make help    # コマンド一覧
+make build   # 全体をビルド（API とテストを含む）
+make test    # テストを実行
+make run     # API サーバーを起動（http://127.0.0.1:3000）
+make clean   # ビルド成果物を削除
 ```
 
 ### エンドポイント
@@ -49,5 +52,5 @@ curl -X POST localhost:3000/verify \
 `test/AcrosticTest.lean` に、テスト用の作文、`#eval`、具体例の証明（`example` / `theorem`）、公理の確認がある。ビルドが通ればテスト合格。
 
 ```sh
-lake build AcrosticTest
+make test
 ```
