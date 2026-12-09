@@ -1,5 +1,8 @@
 # acrostic-lean
+
 あいうえお作文であることを形式検証するLeanのコード
+
+Leanで作ったAPIも動かせます！
 
 ## API サーバー
 
